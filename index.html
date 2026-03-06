@@ -219,15 +219,21 @@
     <script>
         document.getElementById('leadForm').addEventListener('submit', function (e) {
             e.preventDefault();
+            const form = this;
             const btn = document.querySelector('.cta-button');
-            const originalText = btn.innerHTML;
             btn.innerHTML = '<span>Processing...</span>';
             btn.style.opacity = '0.8';
 
-            setTimeout(() => {
-                document.getElementById('formWrapper').classList.add('hidden');
-                document.getElementById('thankYouWrapper').classList.remove('hidden');
-            }, 1000);
+            fetch('/', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams(new FormData(form)).toString()
+            }).then(() => {
+                setTimeout(() => {
+                    document.getElementById('formWrapper').classList.add('hidden');
+                    document.getElementById('thankYouWrapper').classList.remove('hidden');
+                }, 1000);
+            }).catch(console.error);
         });
 
         document.getElementById('copyBtn').addEventListener('click', function () {
